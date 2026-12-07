@@ -13,6 +13,7 @@ on:
       - index.html
       - app.js
       - style.css
+      - budoux-ja.min.js
       - "*.png"
       - .htaccess
   workflow_dispatch:

@@ -23,10 +23,11 @@
     <meta name="twitter:description" content="よすがのYouTube動画をレベル・カテゴリ・テーマで絞り込んで学べる学習ナビ。ショートからライブ配信まで約300本を網羅。">
     <meta name="twitter:image" content="https://fx-space.com/videonavi/og-image.png?v=20260412a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=202609202237">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=202612072250">
 </head>
 <body>
+<script>/* 白い画面が一瞬出ないよう、読み込みの最初に黒い画面（ダークモード）にしておく */try{if(localStorage.getItem('vn_darkmode')!=='0')document.body.classList.add('dark-mode')}catch(e){}</script>
 
 <!-- STICKY HEADER -->
 <header class="header" id="header">
@@ -71,48 +72,29 @@
 </header>
 
 <!-- HERO -->
-<section class="hero">
-    <div class="hero-bg">
-        <div class="hero-stars" id="heroStars"></div>
-        <div class="hero-grid-overlay"></div>
-        <svg class="hero-chart" viewBox="0 0 1200 400" preserveAspectRatio="none">
-            <defs>
-                <linearGradient id="chartLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/>
-                    <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.7"/>
-                    <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="chartFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15"/>
-                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-                </linearGradient>
-            </defs>
-            <path class="hero-chart-fill" d="M0,300 Q150,250 300,270 T600,200 T900,180 T1200,150 L1200,400 L0,400 Z" fill="url(#chartFill)"/>
-            <path class="hero-chart-line" d="M0,300 Q150,250 300,270 T600,200 T900,180 T1200,150" stroke="url(#chartLine)" stroke-width="2" fill="none"/>
-        </svg>
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-        <div class="hero-glow hero-glow-3"></div>
-        <div class="hero-nebula"></div>
-        <div class="hero-orbit hero-orbit-1"></div>
-        <div class="hero-orbit hero-orbit-2"></div>
-    </div>
-    <div class="hero-content">
-        <img class="hero-brand-logo" src="logo-fxspace-horizontal.png" alt="FX SPACE">
-        <h1 class="hero-title">
-            <span class="hero-title-jp">よすが式</span>
-            <span class="hero-title-main">FX<span class="hero-title-dot">.</span>動画ナビ</span>
-        </h1>
+<section class="hero hv" aria-label="よすが式 FX動画ナビ">
+    <!-- 本物の動画サムネが、暗くゆっくり流れる壁（中身は app.js の buildHeroWall で入れる） -->
+    <div class="hv-wall" id="heroWall" aria-hidden="true"></div>
+    <div class="hv-shade" aria-hidden="true"></div>
+    <div class="hv-inner">
+        <img class="hv-logo" src="logo-fxspace-horizontal.png" alt="FX SPACE" width="560" height="96">
+        <h1 class="hv-title"><span class="hv-kicker">よすが式</span><span class="hv-main">FX<i class="hv-dot">.</i>動画ナビ</span></h1>
+        <p class="hv-lead">ゼロからプロまで。よすがの動画を、<br>レベルとテーマで探せる場所。</p>
     </div>
 </section>
 
 
 
+<!-- はじめての人向けロードマップ（ROADMAP の27本を6ステップで案内） -->
+<section class="rm-section" id="roadmapSection">
+    <div class="container"><div id="roadmapBand"></div></div>
+</section>
+
 <!-- HISTORY & WATCHLATER ROWS -->
 <section class="history-section" id="historySection" style="display:none;">
     <div class="container">
         <div class="history-header">
-            <h2 class="history-title">⏱ 最近見た動画</h2>
+            <h2 class="history-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最近見た動画</h2>
             <button class="history-clear" id="historyClear">履歴を消去</button>
         </div>
         <div class="history-scroll" id="historyScroll"></div>
@@ -122,7 +104,7 @@
 <section class="history-section" id="watchLaterSection" style="display:none;">
     <div class="container">
         <div class="history-header">
-            <h2 class="history-title">🔖 後で見る</h2>
+            <h2 class="history-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>後で見る</h2>
             <button class="history-clear" id="watchLaterClear">リストを消去</button>
         </div>
         <div class="history-scroll" id="watchLaterScroll"></div>
@@ -144,10 +126,10 @@
                 <h3 class="sidebar-title">レベル</h3>
                 <div class="sidebar-options is-multi" id="levelFilters">
                     <label class="sidebar-option"><input type="checkbox" name="level" value="all" checked><span class="option-check"></span>すべて</label>
-                    <label class="sidebar-option"><input type="checkbox" name="level" value="超初心者"><span class="option-check"></span>🔰 超初心者<span class="option-count" data-level-count="超初心者"></span></label>
-                    <label class="sidebar-option"><input type="checkbox" name="level" value="初心者"><span class="option-check"></span>🌱 初心者<span class="option-count" data-level-count="初心者"></span></label>
-                    <label class="sidebar-option"><input type="checkbox" name="level" value="中級"><span class="option-check"></span>📈 中級<span class="option-count" data-level-count="中級"></span></label>
-                    <label class="sidebar-option"><input type="checkbox" name="level" value="上級"><span class="option-check"></span>🏆 上級<span class="option-count" data-level-count="上級"></span></label>
+                    <label class="sidebar-option"><input type="checkbox" name="level" value="超初心者"><span class="option-check"></span><svg class="ic ic-wakaba" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 6 L28 2 L28 26 L15 38 Z" fill="#22c55e"/><path d="M15 6 L2 2 L2 26 L15 38 Z" fill="#facc15"/></svg>超初心者<span class="option-count" data-level-count="超初心者"></span></label>
+                    <label class="sidebar-option"><input type="checkbox" name="level" value="初心者"><span class="option-check"></span><svg class="ic ic-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7.5 9 5 4 5c0 4.5 3 7 8 7z"/><path d="M12 10c0-3.5 2.5-6 8-6 0 3.5-2.5 6-8 6z"/></svg>初心者<span class="option-count" data-level-count="初心者"></span></label>
+                    <label class="sidebar-option"><input type="checkbox" name="level" value="中級"><span class="option-check"></span><svg class="ic ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg>中級<span class="option-count" data-level-count="中級"></span></label>
+                    <label class="sidebar-option"><input type="checkbox" name="level" value="上級"><span class="option-check"></span><svg class="ic ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 2.5 1.5 4 3.5 4.2M16 6h3c0 2.5-1.5 4-3.5 4.2"/><path d="M12 13v4M8.5 21h7M10 17h4v4h-4z"/></svg>上級<span class="option-count" data-level-count="上級"></span></label>
                 </div>
             </div>
 
@@ -165,8 +147,8 @@
                 <h3 class="sidebar-title">公開方法</h3>
                 <div class="sidebar-options" id="methodFilters">
                     <label class="sidebar-option"><input type="radio" name="method" value="all" checked><span class="option-radio"></span>すべて</label>
-                    <label class="sidebar-option"><input type="radio" name="method" value="一般公開"><span class="option-radio"></span>🌐 一般公開</label>
-                    <label class="sidebar-option"><input type="radio" name="method" value="メンバーシップ限定公開"><span class="option-radio"></span>🔒 メンバー限定</label>
+                    <label class="sidebar-option"><input type="radio" name="method" value="一般公開"><span class="option-radio"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>一般公開</label>
+                    <label class="sidebar-option"><input type="radio" name="method" value="メンバーシップ限定公開"><span class="option-radio"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>メンバー限定</label>
                 </div>
             </div>
 
@@ -183,8 +165,7 @@
                     <option value="date-new" selected>公開日（新しい順）</option>
                     <option value="date-old">公開日（古い順）</option>
                     <option value="popular">人気順（再生回数）</option>
-                    <option value="title-asc">タイトル (A→Z)</option>
-                    <option value="title-desc">タイトル (Z→A)</option>
+                    <option value="duration-short">動画の長さ（短い順）</option>
                 </select>
             </div>
 
@@ -199,16 +180,6 @@
                     </div>
                     <div class="sidebar-pickup-title">【保存版】よすが式ダウ手法を完全理解</div>
                 </a>
-            </div>
-
-            <div class="sidebar-roadmap">
-                <details>
-                    <summary class="sidebar-roadmap-summary">
-                        <span class="roadmap-summary-icon">🔰</span>
-                        <span class="roadmap-summary-text">超初心者はここから！</span>
-                    </summary>
-                    <div class="sidebar-roadmap-list" id="roadmapList"></div>
-                </details>
             </div>
 
             <!-- モバイル用: 条件を適用して結果を見るボタン -->
@@ -235,8 +206,17 @@
             <div class="video-grid" id="videoGrid"></div>
             <div class="video-list hidden" id="videoList"></div>
             <div class="pagination" id="pagination"></div>
+            <!-- スマホ用：1ページに出す本数（ページをめくるボタンの下） -->
+            <label class="page-size">1ページに
+                <select id="pageSizeSelect" aria-label="1ページに表示する動画の数">
+                    <option value="12">12本</option>
+                    <option value="24">24本</option>
+                    <option value="48">48本</option>
+                    <option value="0">すべて</option>
+                </select>
+            </label>
             <div class="no-results" id="noResults" style="display:none;">
-                <div class="no-results-icon">🔍</div>
+                <div class="no-results-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
                 <p class="no-results-title">動画が見つかりませんでした</p>
                 <p class="no-results-desc">フィルター条件を変更して再検索してみてください</p>
                 <button class="btn-reset-inline" onclick="resetAll()">フィルターをリセット</button>
@@ -341,7 +321,7 @@
     <div class="modal-shell shell-playlist">
         <button class="modal-close" onclick="closePlaylistModal()" aria-label="閉じる">&times;</button>
         <div class="modal-content playlist-modal-content">
-        <div class="playlist-header">
+        <div class="playlist-header" id="playlistHeader">
             <h2 class="playlist-heading">プレイリスト</h2>
             <button class="playlist-create-btn" onclick="createPlaylistPrompt()">＋ 新規作成</button>
         </div>
@@ -352,6 +332,7 @@
 
 
 <script src="videos.js?v=202612062101"></script>
-<script src="app.js?v=202609202338"></script>
+<script src="budoux-ja.min.js?v=202612071700"></script>
+<script src="app.js?v=202612072230"></script>
 </body>
 </html>

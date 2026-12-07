@@ -1,3 +1,59 @@
+// === 小さな絵（絵文字の代わり） ===
+const IC = {
+    globe: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
+    lock: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    video: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+};
+// 動きを減らす設定の人には、なめらかスクロールもしない
+function smoothBehavior() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+// === BudouX（日本語をことばの切れ目で折り返す） ===
+// あとから差し込まれる動画タイトルにも効くように、ページの変化を見張って <wbr> を入れる
+(function () {
+    const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1, CODE: 1, PRE: 1, OPTION: 1, INPUT: 1 };
+    const JA = /[\u3040-\u30ff\u3400-\u9fff]/;
+    let parser = null;
+    function okText(n) {
+        if (!n.nodeValue || !JA.test(n.nodeValue)) return false;
+        const p = n.parentNode;
+        return !!p && !SKIP[p.nodeName] && !(p.closest && (p.closest('svg') || p.closest('[data-no-budoux]')));
+    }
+    function splitText(n) {
+        const segs = parser.parse(n.nodeValue);
+        if (segs.length < 2) return;
+        const frag = document.createDocumentFragment();
+        segs.forEach((t, i) => {
+            frag.appendChild(document.createTextNode(t));
+            if (i < segs.length - 1) frag.appendChild(document.createElement('wbr'));
+        });
+        n.parentNode.replaceChild(frag, n);
+    }
+    function apply(root) {
+        if (root.nodeType === 3) { if (okText(root)) splitText(root); return; }
+        if (root.nodeType !== 1 || root.nodeName === 'WBR') return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => okText(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+        const list = [];
+        while (w.nextNode()) list.push(w.currentNode);
+        list.forEach(splitText);
+    }
+    function start() {
+        if (!window.budoux || !window.budoux.loadDefaultJapaneseParser) return;
+        try { parser = window.budoux.loadDefaultJapaneseParser(); apply(document.body); } catch (e) { return; }
+        document.body.classList.add('budoux-ready');
+        const mo = new MutationObserver(records => {
+            mo.disconnect();
+            try {
+                records.forEach(r => r.addedNodes.forEach(n => { if (n.isConnected) apply(n); }));
+            } catch (e) {}
+            mo.observe(document.body, { childList: true, subtree: true });
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
+
 // === Category Colors ===
 const CAT_COLORS = {
     '手法': '#4f46e5', '基礎': '#10b981', 'リアルトレード': '#ef4444',
@@ -24,7 +80,9 @@ let activeCategories = []; // empty = all
 let activeMethod = 'all';
 let activeTypes = ['long']; // 既定はメイン動画のみ（空 = すべて・複数選択可）
 let currentPage = 1;
-const PAGE_SIZE = 12;
+// スマホで1ページに出す本数（0＝すべて）。選んだ数は次に来たときも使う
+let PAGE_SIZE = 12;
+try { const n = parseInt(localStorage.getItem('vn_page_size'), 10); if ([12, 24, 48, 0].includes(n)) PAGE_SIZE = n; } catch {}
 const isMobile = () => window.innerWidth <= 640;
 let searchQuery = '';
 let sortMode = 'date-new';
@@ -35,11 +93,25 @@ let currentModalIndex = -1;
 // === LocalStorage helpers ===
 function getHistory() { try { return JSON.parse(localStorage.getItem('vn_history') || '[]'); } catch { return []; } }
 function saveHistory(arr) { localStorage.setItem('vn_history', JSON.stringify(arr.slice(0, 20))); }
+// 「見た」の記録。最近見た動画(vn_history)は20件までなので、見たかどうかは別に全件残す。
+// 初回は今の履歴から引き継ぐ。
+function getWatched() {
+    try {
+        const w = JSON.parse(localStorage.getItem('vn_watched') || 'null');
+        if (Array.isArray(w)) return w;
+    } catch {}
+    const init = getHistory();
+    try { localStorage.setItem('vn_watched', JSON.stringify(init)); } catch {}
+    return init;
+}
 function addToHistory(vidTitle) {
     let h = getHistory().filter(t => t !== vidTitle);
     h.unshift(vidTitle);
     saveHistory(h);
+    const w = getWatched();
+    if (!w.includes(vidTitle)) { w.push(vidTitle); try { localStorage.setItem('vn_watched', JSON.stringify(w)); } catch {} }
     renderHistoryRow();
+    renderRoadmap();
 }
 function getWatchLater() { try { return JSON.parse(localStorage.getItem('vn_watchlater') || '[]'); } catch { return []; } }
 function saveWatchLater(arr) { localStorage.setItem('vn_watchlater', JSON.stringify(arr)); }
@@ -52,7 +124,7 @@ function toggleWatchLater(vidTitle) {
     renderWatchLaterRow();
     renderVideos(); // re-render to update bookmark icons
 }
-function isWatched(vidTitle) { return getHistory().includes(vidTitle); }
+function isWatched(vidTitle) { return getWatched().includes(vidTitle) || getHistory().includes(vidTitle); }
 function isWatchLater(vidTitle) { return getWatchLater().includes(vidTitle); }
 
 // === Memo helpers ===
@@ -224,7 +296,17 @@ async function fetchYouTubeVideos() {
 document.addEventListener('DOMContentLoaded', async () => {
     initDarkMode();
     restoreFiltersFromURL();
-    generateStars();
+    buildHeroWall();
+    const pss = document.getElementById('pageSizeSelect');
+    if (pss) {
+        pss.value = String(PAGE_SIZE);
+        pss.addEventListener('change', () => {
+            PAGE_SIZE = parseInt(pss.value, 10) || 0;
+            try { localStorage.setItem('vn_page_size', String(PAGE_SIZE)); } catch {}
+            currentPage = 1;
+            renderVideos();
+        });
+    }
 
     // YouTube APIから最新動画を取得してからUI構築
     await fetchYouTubeVideos();
@@ -245,24 +327,147 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // === Roadmap ===
+const RM_WAKABA = '<svg class="rm-wakaba" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 6 L28 2 L28 26 L15 38 Z" fill="#22c55e" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 6 L2 2 L2 26 L15 38 Z" fill="#facc15" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const RM_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function getRoadmapItems() {
+    if (typeof ROADMAP === 'undefined') return [];
+    return ROADMAP.map(item => {
+        const key = item.title.replace(/^\d+[\.\s　]+/, '').trim().substring(0, 20);
+        const v = VIDEOS.find(x => x.title.includes(key));
+        return v ? { order: item.order, v, idx: VIDEOS.indexOf(v), watched: isWatched(v.title) } : null;
+    }).filter(Boolean);
+}
+function rmThumb(v, big) {
+    const play = big ? '<span class="rm-play"><span><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span>' : '';
+    const dur = v.duration ? `<span class="rm-dur">${formatDuration(v.duration)}</span>` : '';
+    // 大きい表示は高画質→無ければ hqdefault（モーダルと同じ切替）
+    const img = big && v.vid_id
+        ? `<img src="https://img.youtube.com/vi/${v.vid_id}/maxresdefault.jpg" data-hq="https://img.youtube.com/vi/${v.vid_id}/hqdefault.jpg" alt="" onload="if(this.naturalWidth<=120&&this.dataset.hq){this.src=this.dataset.hq;this.dataset.hq='';}" onerror="if(this.dataset.hq){this.src=this.dataset.hq;this.dataset.hq='';}">`
+        : `<img src="${escapeHtml(v.thumb || '')}" alt="" loading="lazy">`;
+    return `<span class="rm-th">${img}${dur}<span class="rm-ok">${RM_CHECK}</span>${play}</span>`;
+}
 function renderRoadmap() {
-    if (typeof ROADMAP === 'undefined') return;
-    const list = document.getElementById('roadmapList');
-    if (!list) return;
+    const band = document.getElementById('roadmapBand');
+    if (!band) return;
+    const items = getRoadmapItems();
+    if (items.length === 0) { document.getElementById('roadmapSection').style.display = 'none'; return; }
+    const next = items.find(i => !i.watched);
+    let collapsed = false;
+    // 最初はたたんだ状態。「ひらく」を押した人だけ開いたまま覚える
+    collapsed = true;
+    try { collapsed = localStorage.getItem('vn_roadmap_collapsed') !== '0'; } catch {}
 
-    list.innerHTML = ROADMAP.map(item => {
-        const matchedVideo = VIDEOS.find(v => v.title.includes(item.title.replace(/^\d+[\.\s　]+/, '').trim().substring(0, 20)));
-        const watched = matchedVideo ? isWatched(matchedVideo.title) : false;
-        const vidIdx = matchedVideo ? VIDEOS.indexOf(matchedVideo) : -1;
-        const onclick = vidIdx >= 0 ? `openModal(${vidIdx})` : `window.open('${item.url}','_blank')`;
-        // Remove number prefix from title for display
-        const displayTitle = item.title.replace(/^\d+[\.\s　]+/, '');
+    if (collapsed) {
+        band.innerHTML = `<button class="rm-band rm-mini" data-rm-toggle>
+            ${RM_WAKABA}
+            <b class="rm-mini-t">FXが初めての人はここから</b>
+            <span class="rm-toggle">ひらく</span></button>`;
+        return;
+    }
 
-        return `<div class="roadmap-item ${watched ? 'is-watched' : ''}" onclick="${onclick}">
-            <div class="roadmap-num"><span>${item.order}</span></div>
-            <div class="roadmap-item-title">${displayTitle}</div>
-        </div>`;
+    const cards = items.map(it => {
+        const isNext = next && it === next;
+        const cls = it.watched ? ' is-watched' : isNext ? ' is-next' : '';
+        const lab = isNext ? '<span class="rm-lab" aria-label="次はこれ">▶</span>' : '';
+        const member = it.v.method === 'メンバーシップ限定公開' ? `<span class="rm-member">${IC.lock}メンバー限定</span>` : '';
+        return `<button class="rm-vid${cls}" data-rm-open="${it.idx}">${rmThumb(it.v)}<span class="rm-no">${it.order}</span>${member}<span class="rm-vid-t">${lab}${escapeHtml(it.v.title)}</span></button>`;
     }).join('');
+
+    const prevScroll = band.querySelector('.rm-rail') ? band.querySelector('.rm-rail').scrollLeft : 0;
+    band.innerHTML = `<div class="rm-band">
+        <div class="rm-head">
+            ${RM_WAKABA}
+            <h2>FXが初めての人はここから</h2>
+            <button class="rm-toggle" data-rm-toggle>たたむ</button>
+        </div>
+        <div class="rm-rail-wrap">
+            <button class="rm-arrow rm-arrow-l" data-rm-scroll="-1" aria-label="前へ">‹</button>
+            <div class="rm-rail">${cards}</div>
+            <button class="rm-arrow rm-arrow-r" data-rm-scroll="1" aria-label="次へ">›</button>
+        </div>
+    </div>`;
+    const rail = band.querySelector('.rm-rail');
+    if (prevScroll) rail.scrollLeft = prevScroll;
+    else if (next) { const cur = rail.querySelector(`[data-rm-open="${next.idx}"]`); if (cur) rail.scrollLeft = Math.max(0, cur.offsetLeft - 24); }
+    // 端まで来たら、その向きの矢印は隠す（押しても動かないボタンを出さない）
+    rail.addEventListener('scroll', rmSyncArrows, { passive: true });
+    rmSyncArrows();
+}
+function rmSyncArrows() {
+    const rail = document.querySelector('#roadmapBand .rm-rail');
+    if (!rail) return;
+    document.querySelector('#roadmapBand .rm-arrow-l').classList.toggle('is-hidden', rail.scrollLeft <= 8);
+    document.querySelector('#roadmapBand .rm-arrow-r').classList.toggle('is-hidden', rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8);
+}
+window.addEventListener('resize', rmSyncArrows, { passive: true });
+// ロードマップ内のクリック
+document.addEventListener('click', e => {
+    if (!e.target.closest('#roadmapBand')) return;
+    const open = e.target.closest('[data-rm-open]');
+    if (open) { openModal(+open.dataset.rmOpen); return; }
+    if (e.target.closest('[data-rm-toggle]')) {
+        let c = true; try { c = localStorage.getItem('vn_roadmap_collapsed') !== '0'; } catch {}
+        try { localStorage.setItem('vn_roadmap_collapsed', c ? '0' : '1'); } catch {}
+        renderRoadmap(); return;
+    }
+    const arrow = e.target.closest('[data-rm-scroll]');
+    if (arrow) {
+        const rail = document.querySelector('#roadmapBand .rm-rail');
+        if (rail) rail.scrollBy({ left: +arrow.dataset.rmScroll * rail.clientWidth * 0.8, behavior: smoothBehavior() });
+    }
+});
+
+// === ファーストビュー：本物のサムネが流れる壁 ===
+function buildHeroWall() {
+    const wall = document.getElementById('heroWall');
+    if (!wall) return;
+    // ライブ配信はサムネが似ているので外す。開くたびに並びが変わるようにランダムに選ぶ
+    const pool = VIDEOS.filter(v => v.vid_id && !v.is_short && !v.is_live);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    pool.length = Math.min(pool.length, 36);
+    if (pool.length < 6) return;
+    const ROWS = 3, per = Math.ceil(pool.length / ROWS);
+    let html = '';
+    for (let r = 0; r < ROWS; r++) {
+        const row = pool.slice(r * per, r * per + per);
+        // 同じ並びを2回入れて、半分ずらすと切れ目なくつながる
+        const imgs = row.concat(row).map(v => `<img src="https://img.youtube.com/vi/${v.vid_id}/mqdefault.jpg" alt="" width="320" height="180" decoding="async">`).join('');
+        html += `<div class="hv-row hv-row-${r + 1}"><div class="hv-track">${imgs}</div></div>`;
+    }
+    wall.innerHTML = html;
+    startHeroFlow(wall);
+}
+// サムネの壁を流す。CSS のアニメーションだと iPhone で止まることがあるので、JS で少しずつ動かす。
+// 画面から外れている間は止める。動きを減らす設定の人には、ゆっくりにする
+function startHeroFlow(wall) {
+    const hero = wall.closest('.hero');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tracks = [...wall.querySelectorAll('.hv-track')].map((el, i) => ({ el, x: 0, dir: i % 2 ? 1 : -1, speed: [1, 0.8, 0.9][i] || 1 }));
+    let visible = true, last = 0;
+    // 隠れている間はフィルターボタンも出さない（ファーストビューのボタンと重ならないように）
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => {
+            visible = es[0].isIntersecting;
+            document.body.classList.toggle('hero-in-view', es[0].intersectionRatio > 0.35);
+        }, { threshold: [0, 0.35] }).observe(hero);
+    }
+    function frame(t) {
+        const dt = last ? Math.min(t - last, 100) / 1000 : 0;
+        last = t;
+        if (visible) {
+            const base = (window.innerWidth <= 760 ? 34 : 30) * (reduce ? 0.35 : 1);
+            tracks.forEach(tr => {
+                const half = tr.el.scrollWidth / 2;
+                if (!half) return;
+                tr.x += tr.dir * tr.speed * base * dt;
+                if (tr.x <= -half) tr.x += half;
+                if (tr.x > 0) tr.x -= half;
+                tr.el.style.transform = `translate3d(${tr.x}px,0,0)`;
+            });
+        }
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
 }
 
 function generateStars() {
@@ -423,7 +628,7 @@ function setupEventListeners() {
         showWatchLater = !showWatchLater;
         updateWatchLaterBadge();
         if (showWatchLater) {
-            document.getElementById('watchLaterSection').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('watchLaterSection').scrollIntoView({ behavior: smoothBehavior() });
         }
     });
     document.getElementById('historyClear').addEventListener('click', () => {
@@ -449,7 +654,7 @@ function setupEventListeners() {
     if (applyBtn) applyBtn.addEventListener('click', () => {
         closeMobileSidebar();
         const content = document.querySelector('.content');
-        if (content) content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (content) content.scrollIntoView({ behavior: smoothBehavior(), block: 'start' });
     });
     // Sidebar close button (X) handled via pseudo-element click won't work,
     // so add a real button for mobile
@@ -505,7 +710,7 @@ function updateActiveFilters() {
     activeCategories.forEach(cat => {
         chips.push(`<span class="active-filter-chip">${cat} <span class="chip-remove" onclick="clearOneCategory('${cat}')">×</span></span>`);
     });
-    if (activeMethod !== 'all') chips.push(`<span class="active-filter-chip">${activeMethod === '一般公開' ? '🌐 一般公開' : '🔒 メンバー限定'} <span class="chip-remove" onclick="clearFilter('method')">×</span></span>`);
+    if (activeMethod !== 'all') chips.push(`<span class="active-filter-chip">${activeMethod === '一般公開' ? IC.globe + '一般公開' : IC.lock + 'メンバー限定'} <span class="chip-remove" onclick="clearFilter('method')">×</span></span>`);
     if (searchQuery) {
         const keywords = searchQuery.split(/[\s　]+/).filter(k => k.length > 0);
         keywords.forEach(kw => {
@@ -585,8 +790,8 @@ function getFilteredVideos() {
     });
     if (sortMode === 'date-new') result.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     if (sortMode === 'date-old') result.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    if (sortMode === 'title-asc') result.sort((a, b) => a.title.localeCompare(b.title, 'ja'));
-    if (sortMode === 'title-desc') result.sort((a, b) => b.title.localeCompare(a.title, 'ja'));
+    // 短い順（長さ不明は最後）
+    if (sortMode === 'duration-short') result.sort((a, b) => (a.duration || Infinity) - (b.duration || Infinity));
     if (sortMode === 'popular') {
         // 再生回数の多い順。未取得(-1)は末尾へ。同数なら新しい順。
         result.sort((a, b) => {
@@ -622,10 +827,11 @@ function renderVideos() {
     let displayItems = filtered;
     let totalPages = 1;
     if (isMobile()) {
-        totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+        const size = PAGE_SIZE || filtered.length;
+        totalPages = Math.ceil(filtered.length / size);
         if (currentPage > totalPages) currentPage = 1;
-        const start = (currentPage - 1) * PAGE_SIZE;
-        displayItems = filtered.slice(start, start + PAGE_SIZE);
+        const start = (currentPage - 1) * size;
+        displayItems = filtered.slice(start, start + size);
     }
 
     if (viewMode === 'grid') gridEl.innerHTML = displayItems.map((v, i) => renderGridCard(v, i)).join('');
@@ -663,13 +869,13 @@ function renderPagination(totalPages, el) {
 function goToPage(page) {
     currentPage = page;
     renderVideos();
-    document.querySelector('.content-header').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('.content-header').scrollIntoView({ behavior: smoothBehavior(), block: 'start' });
 }
 
 function renderGridCard(v, i) {
-    const thumbHtml = v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy">` : `<div class="video-thumb-placeholder">🎬</div>`;
+    const thumbHtml = v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy">` : `<div class="video-thumb-placeholder">${IC.video}</div>`;
     const badgeClass = v.method === 'メンバーシップ限定公開' ? 'badge-member' : 'badge-public';
-    const badgeText = v.method === 'メンバーシップ限定公開' ? '🔒 限定' : '🌐 公開';
+    const badgeText = v.method === 'メンバーシップ限定公開' ? IC.lock + '限定' : IC.globe + '公開';
     const levelTags = v.levels.slice(0, 2).map(l => `<span class="video-level-tag level-${l}">${l}</span>`).join('');
     const catTags = v.categories.slice(0, 2).map(c => `<span class="video-cat-tag"><span class="cat-dot" style="background:${CAT_COLORS[c]||'#94a3b8'}"></span>${c}</span>`).join('');
     const dateStr = v.date ? formatDate(v.date) : '';
@@ -702,9 +908,9 @@ function renderGridCard(v, i) {
 }
 
 function renderListItem(v, i) {
-    const thumbHtml = v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy">` : `<div class="list-thumb-placeholder">🎬</div>`;
+    const thumbHtml = v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy">` : `<div class="list-thumb-placeholder">${IC.video}</div>`;
     const badgeClass = v.method === 'メンバーシップ限定公開' ? 'badge-member' : 'badge-public';
-    const badgeText = v.method === 'メンバーシップ限定公開' ? '🔒 限定' : '🌐 公開';
+    const badgeText = v.method === 'メンバーシップ限定公開' ? IC.lock + '限定' : IC.globe + '公開';
     const levelTags = v.levels.slice(0, 3).map(l => `<span class="video-level-tag level-${l}">${l}</span>`).join('');
     const catTags = v.categories.slice(0, 3).map(c => `<span class="video-cat-tag"><span class="cat-dot" style="background:${CAT_COLORS[c]||'#94a3b8'}"></span>${c}</span>`).join('');
     const dateStr = v.date ? formatDate(v.date) : '';
@@ -941,7 +1147,7 @@ function renderRecommendations(index) {
     const shown = allRecs.slice(0, recShownCount);
     recList.innerHTML = shown.map(r => {
         const rv = VIDEOS[r];
-        const rThumb = rv.thumb ? `<img src="${rv.thumb}" alt="" loading="lazy">` : `<div class="rec-thumb-placeholder">🎬</div>`;
+        const rThumb = rv.thumb ? `<img src="${rv.thumb}" alt="" loading="lazy">` : `<div class="rec-thumb-placeholder">${IC.video}</div>`;
         const rCatColor = getCatColor(rv.categories);
         const rDurHtml = rv.duration ? `<span class="video-duration">${formatDuration(rv.duration)}</span>` : '';
         return `<div class="rec-card" style="--cat-color:${rCatColor}" onclick="openModal(${r})">
@@ -1168,46 +1374,86 @@ function removeFromPlaylist(plIdx, vidTitle) {
     pls[plIdx].videos = pls[plIdx].videos.filter(t => t !== vidTitle);
     savePlaylists(pls);
 }
-function openPlaylistModal() {
-    const pls = getPlaylists();
+// プレイリスト画面は YouTube 風の2段: 一覧（表紙サムネつき）→ 押すと中身。
+// plView = -1 が一覧、0以上が開いているプレイリストの番号。
+let plView = -1;
+function plVideosOf(pl) { return pl.videos.map(t => VIDEOS.find(v => v.title === t)).filter(Boolean); }
+function plCoverHtml(vids, big) {
+    const first = vids[0];
+    const img = first && first.thumb ? `<img src="${escapeHtml(first.thumb)}" alt="" loading="lazy">` : '<span class="pl-cover-empty">動画なし</span>';
+    return `<div class="pl-cover${big ? ' pl-cover-lg' : ''}"><div class="pl-cover-img">${img}<span class="pl-cover-count">${vids.length}本</span></div></div>`;
+}
+function openPlaylistModal(view) {
     const modal = document.getElementById('playlistModal');
-    const body = document.getElementById('playlistBody');
-
-    if (pls.length === 0) {
-        body.innerHTML = '<div class="playlist-empty"><p>プレイリストがありません</p><p class="playlist-empty-sub">「新規作成」からプレイリストを作成しましょう</p></div>';
-    } else {
-        body.innerHTML = pls.map((pl, pi) => {
-            const vids = pl.videos.map(t => VIDEOS.find(v => v.title === t)).filter(Boolean);
-            const watchedCount = vids.filter(v => isWatched(v.title)).length;
-            return `<div class="playlist-item">
-                <div class="playlist-item-header" onclick="togglePlaylistExpand(this)">
-                    <div class="playlist-item-info">
-                        <h4 class="playlist-item-name">${pl.name}</h4>
-                        <span class="playlist-item-count">${vids.length}本 · ${watchedCount}本視聴済み</span>
-                    </div>
-                    <div class="playlist-item-actions">
-                        <button class="playlist-delete-btn" onclick="event.stopPropagation();deletePlaylistConfirm(${pi})" title="削除">×</button>
-                    </div>
-                </div>
-                <div class="playlist-item-videos" style="display:none;">
-                    ${vids.length === 0 ? '<p class="playlist-videos-empty">動画がありません</p>' : vids.map((v, vi) => {
-                        const idx = VIDEOS.indexOf(v);
-                        const watched = isWatched(v.title);
-                        return `<div class="playlist-video ${watched ? 'is-watched' : ''}" onclick="closePlaylistModal();openModal(${idx})">
-                            <span class="playlist-video-num">${vi + 1}</span>
-                            <div class="playlist-video-thumb">${v.thumb ? `<img src="${v.thumb}" loading="lazy">` : ''}</div>
-                            <span class="playlist-video-title">${v.title}</span>
-                            <button class="playlist-video-remove" onclick="event.stopPropagation();removeFromPlaylist(${pi},'${v.title.replace(/'/g, "\\'")}');openPlaylistModal();" title="削除">×</button>
-                        </div>`;
-                    }).join('')}
-                </div>
-            </div>`;
-        }).join('');
-    }
-
+    // ヘッダーのボタンから開いたときは一覧から
+    if (typeof view === 'number') plView = view;
+    else if (!modal.classList.contains('open')) plView = -1;
+    renderPlaylistModal();
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
 }
+function renderPlaylistModal() {
+    const pls = getPlaylists();
+    const head = document.getElementById('playlistHeader');
+    const body = document.getElementById('playlistBody');
+    if (plView >= pls.length) plView = -1;
+
+    if (plView < 0) {
+        head.innerHTML = `<h2 class="playlist-heading">プレイリスト${pls.length ? ` <span class="playlist-heading-count">${pls.length}</span>` : ''}</h2>
+            <button class="playlist-create-btn" onclick="createPlaylistPrompt()">＋ 新規作成</button>`;
+        if (pls.length === 0) {
+            body.innerHTML = '<div class="playlist-empty"><p>プレイリストがありません</p><p class="playlist-empty-sub">「新規作成」からプレイリストを作成しましょう</p></div>';
+        } else {
+            body.innerHTML = '<div class="pl-list">' + pls.map((pl, pi) => {
+                const vids = plVideosOf(pl);
+                const watched = vids.filter(v => isWatched(v.title)).length;
+                return `<div class="pl-row">
+                    <button class="pl-card" data-open="${pi}">
+                        ${plCoverHtml(vids)}
+                        <span class="pl-card-info"><span class="pl-card-name">${escapeHtml(pl.name)}</span><span class="pl-card-meta">${watched}本視聴済み</span></span>
+                    </button>
+                    <button class="playlist-delete-btn" data-delpl="${pi}" title="プレイリストを削除" aria-label="プレイリストを削除">×</button>
+                </div>`;
+            }).join('') + '</div>';
+        }
+        body.scrollTop = 0;
+        return;
+    }
+
+    const pl = pls[plView];
+    const vids = plVideosOf(pl);
+    const watched = vids.filter(v => isWatched(v.title)).length;
+    head.innerHTML = `<button class="pl-back" data-back>← プレイリスト</button>`;
+    const hero = `<div class="pl-hero">${plCoverHtml(vids, true)}
+        <div class="pl-hero-info"><div class="pl-card-name">${escapeHtml(pl.name)}</div>
+        <div class="pl-card-meta">${vids.length}本 · ${watched}本視聴済み</div>
+        ${vids.length ? '<button class="pl-play-all" data-play>▶ 最初から再生</button>' : ''}</div></div>`;
+    const rows = vids.length === 0
+        ? '<p class="playlist-videos-empty">まだ動画がありません。見たい動画を開いて「＋ プレイリスト」から追加できます。</p>'
+        : vids.map((v, vi) => `<div class="playlist-video ${isWatched(v.title) ? 'is-watched' : ''}" data-vidx="${VIDEOS.indexOf(v)}">
+            <span class="playlist-video-num">${vi + 1}</span>
+            <div class="playlist-video-thumb">${v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="" loading="lazy">` : ''}</div>
+            <span class="playlist-video-title">${escapeHtml(v.title)}</span>
+            <button class="playlist-video-remove" data-rm="${escapeHtml(v.title)}" title="このプレイリストから外す" aria-label="このプレイリストから外す">×</button>
+        </div>`).join('');
+    body.innerHTML = hero + '<div class="pl-videos">' + rows + '</div>';
+    body.scrollTop = 0;
+}
+// プレイリスト画面のクリックはここでまとめて受ける（タイトルに記号があっても壊れないように）
+document.addEventListener('click', e => {
+    if (!e.target.closest('#playlistModal')) return;
+    const t = e.target;
+    const open = t.closest('[data-open]');
+    if (open) { plView = +open.dataset.open; renderPlaylistModal(); return; }
+    if (t.closest('[data-back]')) { plView = -1; renderPlaylistModal(); return; }
+    const del = t.closest('[data-delpl]');
+    if (del) { deletePlaylistConfirm(+del.dataset.delpl); return; }
+    if (t.closest('[data-play]')) { playPlaylist(plView); return; }
+    const rm = t.closest('[data-rm]');
+    if (rm) { removeFromPlaylist(plView, rm.dataset.rm); renderPlaylistModal(); return; }
+    const row = t.closest('[data-vidx]');
+    if (row) { closePlaylistModal(); openModal(+row.dataset.vidx); }
+});
 function closePlaylistModal() {
     document.getElementById('playlistModal').classList.remove('open');
     document.body.style.overflow = '';
@@ -1225,9 +1471,8 @@ function deletePlaylistConfirm(idx) {
 }
 function playPlaylist(plIdx) {
     const pls = getPlaylists();
-    if (!pls[plIdx] || pls[plIdx].videos.length === 0) return;
-    const firstTitle = pls[plIdx].videos[0];
-    const v = VIDEOS.find(vid => vid.title === firstTitle);
+    if (!pls[plIdx]) return;
+    const v = plVideosOf(pls[plIdx])[0];
     if (v) { closePlaylistModal(); openModal(VIDEOS.indexOf(v)); }
 }
 function showAddToPlaylistMenu(vidTitle) {
@@ -1349,7 +1594,7 @@ function filterByLevel(level) {
     activeLevels = level === 'all' ? [] : [level];
     syncLevelCheckboxes();
     currentPage = 1; renderVideos(); updateActiveFilters();
-    document.querySelector('.main-section').scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('.main-section').scrollIntoView({ behavior: smoothBehavior() });
 }
 
 // === History Row ===
@@ -1446,7 +1691,8 @@ function restoreFiltersFromURL() {
     if (params.has('cat')) activeCategories = params.get('cat').split(',').filter(Boolean);
     if (params.has('method')) activeMethod = params.get('method');
     if (params.has('q')) { searchQuery = params.get('q'); const si = document.getElementById('searchInput'); if (si) si.value = searchQuery; }
-    if (params.has('sort')) sortMode = params.get('sort');
+    // 今は無い並べ替え（昔のタイトル順など）が来たら新しい順にする
+    if (params.has('sort')) { const s = params.get('sort'); sortMode = ['date-new', 'date-old', 'popular', 'duration-short'].includes(s) ? s : 'date-new'; }
     // Apply to UI after DOM ready
     setTimeout(() => {
         syncLevelCheckboxes();
@@ -1467,7 +1713,8 @@ function restoreFiltersFromURL() {
 // === Dark mode ===
 function initDarkMode() {
     const saved = localStorage.getItem('vn_darkmode');
-    if (saved === '1') document.body.classList.add('dark-mode');
+    // 何も選んでいない人は、最初から黒い画面（ダークモード）で見せる
+    if (saved !== '0') document.body.classList.add('dark-mode');
     const btn = document.getElementById('darkModeToggle');
     if (btn) {
         btn.onclick = () => {
