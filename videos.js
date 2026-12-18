@@ -1,26 +1,27 @@
 const VIDEOS = [
   {
     "title": "【FXライブ配信】4000万を堅実に増やすトレーダー",
-    "url": "https://www.youtube.com/watch?v=K41IRLGRE6w",
-    "thumb": "https://img.youtube.com/vi/K41IRLGRE6w/mqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=AvMFSztTSzc",
+    "thumb": "https://img.youtube.com/vi/AvMFSztTSzc/mqdefault.jpg",
     "levels": [
       "中級",
       "上級"
     ],
     "categories": [
-      "リアルトレード",
-      "資金管理",
-      "実績",
-      "手法"
+      "シナリオ",
+      "手法",
+      "YTT",
+      "雑談"
     ],
     "method": "一般公開",
-    "summary": "4000万円を堅実に増やすトレーダーのトレード手法と資金管理を解説している。",
-    "vid_id": "K41IRLGRE6w",
+    "summary": "ユーロ円のトレードシナリオ構築と、新機能「オービット」のUIデザインについて解説。",
+    "vid_id": "AvMFSztTSzc",
     "date": "2026-09-18",
     "is_short": false,
     "is_live": true,
-    "duration": 0,
-    "views": 0
+    "duration": 3766,
+    "transcript_ok": true,
+    "views": 15550
   },
   {
     "title": "【実トレード完全解説】勝ちトレードを爆益に変えるプロの技",
@@ -46,7 +47,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1488,
     "transcript_ok": true,
-    "views": 23036
+    "views": 23771
   },
   {
     "title": "【徹底検証】年4000万稼ぐ僕の裁量、AIはコピーできるのか!?",
@@ -72,7 +73,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 991,
     "transcript_ok": true,
-    "views": 19142
+    "views": 19197
   },
   {
     "title": "【フル版】年4000万稼ぐ僕の裁量、AIはコピーできるのか!?",
@@ -98,7 +99,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 2330,
     "transcript_ok": true,
-    "views": 935
+    "views": 943
   },
   {
     "title": "プロトレーダーが使うナウキャストとは？",
@@ -120,7 +121,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 58,
     "transcript_ok": true,
-    "views": 5795
+    "views": 5796
   },
   {
     "title": "【プロ添削】良い損切と悪い損切をプロがズバッと判定",
@@ -144,7 +145,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 932,
     "transcript_ok": true,
-    "views": 11249
+    "views": 11272
   },
   {
     "title": "【フル版】良い損切と悪い損切をプロがズバッと判定",
@@ -168,7 +169,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1361,
     "transcript_ok": true,
-    "views": 462
+    "views": 465
   },
   {
     "title": "【不正アクセス急増】資産を守るために絶対やってほしいこと",
@@ -193,7 +194,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 860,
     "transcript_ok": true,
-    "views": 25802
+    "views": 25814
   },
   {
     "title": "【徹底検証】AIに約7000戦略を試させたら、FXで勝てるのか",
@@ -217,7 +218,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 891,
     "transcript_ok": true,
-    "views": 19146
+    "views": 19207
   },
   {
     "title": "【フル版】AIに約7000戦略を試させたら、FXで勝てるのか",
@@ -241,7 +242,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1454,
     "transcript_ok": true,
-    "views": 434
+    "views": 435
   },
   {
     "title": "42人のプロトレーダーの共通点",
@@ -266,7 +267,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 932,
     "transcript_ok": true,
-    "views": 18037
+    "views": 18054
   },
   {
     "title": "【フル版】42人のプロトレーダーの共通点",
@@ -290,7 +291,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1621,
     "transcript_ok": true,
-    "views": 901
+    "views": 906
   },
   {
     "title": "【潜入】FXの交流会で、勝ち組3人の手法を聞いたら全員○○だった",
@@ -315,7 +316,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 876,
     "transcript_ok": true,
-    "views": 49008
+    "views": 49118
   },
   {
     "title": "【全トレーダー必見】プロが毎日使うトレードツールが、スマホでも使えるようになりました",
@@ -339,7 +340,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1576,
     "transcript_ok": true,
-    "views": 21436
+    "views": 21457
   },
   {
     "title": "今の資産は？本音は？ちょっとよすがに聞きづらい質問、スタッフが全部聞いてみた",
@@ -367,7 +368,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1591,
     "transcript_ok": true,
-    "views": 30475
+    "views": 30480
   },
   {
     "title": "【FXライブ配信】円安を祈る配信",
@@ -464,7 +465,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1029,
     "transcript_ok": true,
-    "views": 25387
+    "views": 25395
   },
   {
     "title": "【フル版】153万勝ったリアルトレード解説inチェコ編",
@@ -492,7 +493,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 966,
     "transcript_ok": true,
-    "views": 1622
+    "views": 1623
   },
   {
     "title": "【＋153万円】旅費は全部FXで稼ぐ、プロトレーダーのヨーロッパ旅【チェコ編】",
@@ -518,7 +519,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 914,
     "transcript_ok": true,
-    "views": 17973
+    "views": 17977
   },
   {
     "title": "プロだって迷うのさ 8月11日XAU/USD",
@@ -543,7 +544,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 61,
     "transcript_ok": true,
-    "views": 14785
+    "views": 14837
   },
   {
     "title": "【暴露】チェコ本社に突撃！Fintokeiの裏側を社長が全部ぶっちゃけてくれた",
@@ -568,7 +569,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 2186,
     "transcript_ok": true,
-    "views": 12039
+    "views": 12051
   },
   {
     "title": "【フル版】スキャリアルトレードを全公開する",
@@ -591,7 +592,7 @@ const VIDEOS = [
     "is_short": false,
     "is_live": false,
     "duration": 769,
-    "views": 1367,
+    "views": 1369,
     "transcript_ok": true
   },
   {
@@ -615,7 +616,7 @@ const VIDEOS = [
     "is_short": false,
     "is_live": false,
     "duration": 594,
-    "views": 21286,
+    "views": 21333,
     "transcript_ok": true
   },
   {
@@ -641,7 +642,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 639,
     "transcript_ok": true,
-    "views": 13232,
+    "views": 13257,
     "cat_v2": true
   },
   {
@@ -667,7 +668,7 @@ const VIDEOS = [
     "is_live": false,
     "duration": 1534,
     "transcript_ok": true,
-    "views": 1922,
+    "views": 1928,
     "cat_v2": true
   },
   {
@@ -690,7 +691,7 @@ const VIDEOS = [
     "is_short": false,
     "is_live": false,
     "duration": 1624,
-    "views": 10014,
+    "views": 10033,
     "transcript_ok": true
   },
   {
@@ -714,7 +715,7 @@ const VIDEOS = [
     "is_short": false,
     "is_live": false,
     "duration": 1803,
-    "views": 9008,
+    "views": 9021,
     "transcript_ok": true
   },
   {
@@ -737,7 +738,7 @@ const VIDEOS = [
     "is_short": false,
     "is_live": false,
     "duration": 2781,
-    "views": 5624,
+    "views": 5626,
     "transcript_ok": true
   },
   {
@@ -760,7 +761,7 @@ const VIDEOS = [
     "date": "2026-07-16",
     "is_short": true,
     "duration": 65,
-    "views": 14926,
+    "views": 14936,
     "is_live": false
   },
   {
@@ -782,7 +783,7 @@ const VIDEOS = [
     "date": "2025-11-02",
     "is_short": false,
     "duration": 1096,
-    "views": 559,
+    "views": 560,
     "is_live": false,
     "transcript_ok": true
   },
@@ -922,7 +923,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 8677,
     "cat_v2": true,
-    "views": 90,
+    "views": 91,
     "transcript_ok": true,
     "is_live": true
   },
@@ -943,7 +944,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 6106,
     "cat_v2": true,
-    "views": 74,
+    "views": 76,
     "is_live": true,
     "transcript_ok": true
   },
@@ -970,7 +971,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1100,
     "transcript_ok": true,
-    "views": 24483,
+    "views": 24515,
     "is_live": false
   },
   {
@@ -1042,7 +1043,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 593,
     "transcript_ok": true,
-    "views": 22291,
+    "views": 22317,
     "cat_v2": true,
     "is_live": false
   },
@@ -1065,7 +1066,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 301,
     "transcript_ok": true,
-    "views": 1271,
+    "views": 1272,
     "cat_v2": true,
     "is_live": false
   },
@@ -1089,7 +1090,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 604,
     "transcript_ok": true,
-    "views": 7819,
+    "views": 7822,
     "cat_v2": true,
     "is_live": false
   },
@@ -1138,7 +1139,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 626,
     "transcript_ok": true,
-    "views": 6511,
+    "views": 6515,
     "cat_v2": true,
     "is_live": false
   },
@@ -1161,7 +1162,7 @@ const VIDEOS = [
     "is_short": true,
     "duration": 60,
     "transcript_ok": true,
-    "views": 10643,
+    "views": 10649,
     "cat_v2": true,
     "is_live": false
   },
@@ -1186,7 +1187,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 908,
     "transcript_ok": true,
-    "views": 15175,
+    "views": 15194,
     "cat_v2": true,
     "is_live": false
   },
@@ -1211,7 +1212,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 674,
     "transcript_ok": true,
-    "views": 2094,
+    "views": 2095,
     "cat_v2": true,
     "is_live": false
   },
@@ -1235,7 +1236,7 @@ const VIDEOS = [
     "is_short": true,
     "duration": 59,
     "transcript_ok": true,
-    "views": 7998,
+    "views": 8008,
     "cat_v2": true,
     "is_live": false
   },
@@ -1259,7 +1260,7 @@ const VIDEOS = [
     "is_short": true,
     "duration": 57,
     "transcript_ok": true,
-    "views": 7684,
+    "views": 7741,
     "is_live": false
   },
   {
@@ -1282,7 +1283,7 @@ const VIDEOS = [
     "is_short": true,
     "duration": 59,
     "transcript_ok": true,
-    "views": 5758,
+    "views": 5810,
     "is_live": false
   },
   {
@@ -1303,7 +1304,7 @@ const VIDEOS = [
     "date": "2026-06-03",
     "is_short": true,
     "duration": 59,
-    "views": 8668,
+    "views": 8673,
     "is_live": false
   },
   {
@@ -1326,7 +1327,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 785,
     "transcript_ok": true,
-    "views": 4543,
+    "views": 4544,
     "cat_v2": true,
     "is_live": false
   },
@@ -1348,7 +1349,7 @@ const VIDEOS = [
     "date": "2026-05-29",
     "is_short": true,
     "duration": 57,
-    "views": 3119,
+    "views": 3121,
     "is_live": false
   },
   {
@@ -1370,7 +1371,7 @@ const VIDEOS = [
     "date": "2026-05-27",
     "is_short": true,
     "duration": 60,
-    "views": 3765,
+    "views": 3768,
     "is_live": false
   },
   {
@@ -1395,7 +1396,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 646,
     "transcript_ok": true,
-    "views": 13759,
+    "views": 13777,
     "cat_v2": true,
     "is_live": false
   },
@@ -1417,7 +1418,7 @@ const VIDEOS = [
     "date": "2026-05-22",
     "is_short": true,
     "duration": 56,
-    "views": 6728,
+    "views": 6731,
     "is_live": false
   },
   {
@@ -1439,7 +1440,7 @@ const VIDEOS = [
     "date": "2026-05-20",
     "is_short": true,
     "duration": 60,
-    "views": 10491,
+    "views": 10526,
     "is_live": false
   },
   {
@@ -1462,7 +1463,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1118,
     "transcript_ok": true,
-    "views": 28189,
+    "views": 28252,
     "cat_v2": true,
     "is_live": false
   },
@@ -1486,7 +1487,7 @@ const VIDEOS = [
     "date": "2026-05-15",
     "is_short": true,
     "duration": 57,
-    "views": 5764,
+    "views": 5807,
     "is_live": false
   },
   {
@@ -1507,7 +1508,7 @@ const VIDEOS = [
     "date": "2026-05-13",
     "is_short": true,
     "duration": 40,
-    "views": 3755,
+    "views": 3756,
     "cat_v2": true,
     "is_live": false
   },
@@ -1532,7 +1533,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1342,
     "transcript_ok": true,
-    "views": 23938,
+    "views": 23962,
     "cat_v2": true,
     "is_live": false
   },
@@ -1554,7 +1555,7 @@ const VIDEOS = [
     "date": "2026-05-08",
     "is_short": true,
     "duration": 60,
-    "views": 11104,
+    "views": 11128,
     "is_live": false
   },
   {
@@ -1595,7 +1596,7 @@ const VIDEOS = [
     "date": "2026-05-01",
     "is_short": true,
     "duration": 59,
-    "views": 5955,
+    "views": 5956,
     "cat_v2": true,
     "is_live": false
   },
@@ -1617,7 +1618,7 @@ const VIDEOS = [
     "date": "2026-04-29",
     "is_short": true,
     "duration": 60,
-    "views": 5773,
+    "views": 5777,
     "is_live": false
   },
   {
@@ -1640,7 +1641,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 950,
     "transcript_ok": true,
-    "views": 10702,
+    "views": 10704,
     "cat_v2": true,
     "is_live": false
   },
@@ -1662,7 +1663,7 @@ const VIDEOS = [
     "date": "2026-04-24",
     "is_short": true,
     "duration": 60,
-    "views": 5867,
+    "views": 5880,
     "cat_v2": true,
     "is_live": false
   },
@@ -1686,7 +1687,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 0,
     "transcript_ok": true,
-    "views": 9327,
+    "views": 9330,
     "cat_v2": true,
     "is_live": true
   },
@@ -1733,7 +1734,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 2206,
     "transcript_ok": true,
-    "views": 1462,
+    "views": 1464,
     "cat_v2": true,
     "is_live": false
   },
@@ -1973,7 +1974,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 7348,
     "transcript_ok": true,
-    "views": 136,
+    "views": 137,
     "cat_v2": true,
     "is_live": true
   },
@@ -2195,7 +2196,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 430,
     "transcript_ok": true,
-    "views": 786,
+    "views": 788,
     "cat_v2": true,
     "is_live": false
   },
@@ -2244,7 +2245,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1455,
     "transcript_ok": true,
-    "views": 4708,
+    "views": 4711,
     "cat_v2": true,
     "is_live": false
   },
@@ -2270,7 +2271,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 930,
     "transcript_ok": true,
-    "views": 4880,
+    "views": 4884,
     "cat_v2": true,
     "is_live": false
   },
@@ -2295,7 +2296,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1380,
     "transcript_ok": true,
-    "views": 6999,
+    "views": 7006,
     "cat_v2": true,
     "is_live": false
   },
@@ -2319,7 +2320,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 118,
     "transcript_ok": true,
-    "views": 1326,
+    "views": 1327,
     "cat_v2": true,
     "is_live": false
   },
@@ -2441,7 +2442,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 280,
     "transcript_ok": true,
-    "views": 550,
+    "views": 551,
     "cat_v2": true,
     "is_live": false
   },
@@ -2929,7 +2930,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 842,
     "transcript_ok": true,
-    "views": 357,
+    "views": 359,
     "cat_v2": true,
     "is_live": false
   },
@@ -2997,7 +2998,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 526,
     "transcript_ok": true,
-    "views": 148,
+    "views": 149,
     "cat_v2": true,
     "is_live": false
   },
@@ -3112,7 +3113,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 569,
     "transcript_ok": true,
-    "views": 113,
+    "views": 116,
     "cat_v2": true,
     "is_live": false
   },
@@ -3206,7 +3207,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1187,
     "transcript_ok": true,
-    "views": 5145,
+    "views": 5158,
     "cat_v2": true,
     "is_live": false
   },
@@ -3276,7 +3277,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 603,
     "transcript_ok": true,
-    "views": 445,
+    "views": 446,
     "cat_v2": true,
     "is_live": false
   },
@@ -3300,7 +3301,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 625,
     "transcript_ok": true,
-    "views": 904,
+    "views": 906,
     "cat_v2": true,
     "is_live": false
   },
@@ -3324,7 +3325,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 476,
     "transcript_ok": true,
-    "views": 658,
+    "views": 660,
     "cat_v2": true,
     "is_live": false
   },
@@ -3553,7 +3554,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 736,
     "transcript_ok": true,
-    "views": 823,
+    "views": 824,
     "cat_v2": true,
     "is_live": false
   },
@@ -3601,7 +3602,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 372,
     "transcript_ok": true,
-    "views": 1143,
+    "views": 1145,
     "cat_v2": true,
     "is_live": false
   },
@@ -3624,7 +3625,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 726,
     "transcript_ok": true,
-    "views": 7874,
+    "views": 7881,
     "cat_v2": true,
     "is_live": false
   },
@@ -3647,7 +3648,7 @@ const VIDEOS = [
     "date": "2026-04-15",
     "is_short": true,
     "duration": 59,
-    "views": 5409,
+    "views": 5410,
     "is_live": false
   },
   {
@@ -3670,7 +3671,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1009,
     "transcript_ok": true,
-    "views": 23229,
+    "views": 23262,
     "cat_v2": true,
     "is_live": false
   },
@@ -3721,7 +3722,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 6320,
     "transcript_ok": true,
-    "views": 8088,
+    "views": 8091,
     "cat_v2": true,
     "is_live": true
   },
@@ -3789,7 +3790,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 4912,
     "transcript_ok": true,
-    "views": 5374,
+    "views": 5375,
     "cat_v2": true,
     "is_live": true
   },
@@ -3813,7 +3814,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 1053,
     "transcript_ok": true,
-    "views": 14103,
+    "views": 14107,
     "cat_v2": true,
     "is_live": false
   },
@@ -3879,7 +3880,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 852,
     "transcript_ok": true,
-    "views": 7214,
+    "views": 7218,
     "cat_v2": true,
     "is_live": false
   },
@@ -3921,7 +3922,7 @@ const VIDEOS = [
     "date": "2026-03-20",
     "is_short": true,
     "duration": 58,
-    "views": 5207,
+    "views": 5208,
     "is_live": false
   },
   {
@@ -3942,7 +3943,7 @@ const VIDEOS = [
     "date": "2026-03-18",
     "is_short": true,
     "duration": 57,
-    "views": 10661,
+    "views": 10669,
     "cat_v2": true,
     "is_live": false
   },
@@ -3968,7 +3969,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 641,
     "transcript_ok": true,
-    "views": 9122,
+    "views": 9125,
     "cat_v2": true,
     "is_live": false
   },
@@ -3990,7 +3991,7 @@ const VIDEOS = [
     "date": "2026-03-13",
     "is_short": true,
     "duration": 59,
-    "views": 4436,
+    "views": 4438,
     "is_live": false
   },
   {
@@ -4078,7 +4079,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 686,
     "transcript_ok": true,
-    "views": 11218,
+    "views": 11227,
     "cat_v2": true,
     "is_live": false
   },
@@ -4101,7 +4102,7 @@ const VIDEOS = [
     "date": "2026-02-27",
     "is_short": true,
     "duration": 59,
-    "views": 7046,
+    "views": 7049,
     "is_live": false
   },
   {
@@ -4166,7 +4167,7 @@ const VIDEOS = [
     "date": "2026-02-18",
     "is_short": true,
     "duration": 41,
-    "views": 7599,
+    "views": 7600,
     "is_live": false
   },
   {
@@ -4188,7 +4189,7 @@ const VIDEOS = [
     "is_short": false,
     "duration": 676,
     "transcript_ok": true,
-    "views": 8135,
+    "views": 8138,
     "cat_v2": true,
     "is_live": false
   },
@@ -4232,7 +4233,7 @@ const VIDEOS = [
     "date": "2026-02-11",
     "is_short": true,
     "duration": 60,
-    "views": 7324,
+    "views": 7328,
     "is_live": false
   },
   {
@@ -4257,7 +4258,7 @@ const VIDEOS = [
     "date": "2026-02-07",
     "is_short": false,
     "duration": 1642,
-    "views": 21160,
+    "views": 21173,
     "cat_v2": true,
     "transcript_ok": true,
     "is_live": false
@@ -4304,7 +4305,7 @@ const VIDEOS = [
     "date": "2026-02-04",
     "is_short": true,
     "duration": 49,
-    "views": 10202,
+    "views": 10204,
     "is_live": false
   },
   {
@@ -4326,7 +4327,7 @@ const VIDEOS = [
     "date": "2026-01-31",
     "is_short": false,
     "duration": 1783,
-    "views": 10561,
+    "views": 10569,
     "cat_v2": true,
     "transcript_ok": true,
     "is_live": false
@@ -4350,7 +4351,7 @@ const VIDEOS = [
     "date": "2026-01-30",
     "is_short": true,
     "duration": 56,
-    "views": 5521,
+    "views": 5524,
     "cat_v2": true,
     "is_live": false
   },
@@ -4374,7 +4375,7 @@ const VIDEOS = [
     "date": "2026-01-28",
     "is_short": true,
     "duration": 53,
-    "views": 4875,
+    "views": 4876,
     "is_live": false
   },
   {
@@ -4397,7 +4398,7 @@ const VIDEOS = [
     "date": "2026-01-24",
     "is_short": false,
     "duration": 942,
-    "views": 4291,
+    "views": 4292,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4420,7 +4421,7 @@ const VIDEOS = [
     "date": "2026-01-23",
     "is_short": true,
     "duration": 51,
-    "views": 6403,
+    "views": 6406,
     "is_live": false
   },
   {
@@ -4442,7 +4443,7 @@ const VIDEOS = [
     "date": "2026-01-21",
     "is_short": true,
     "duration": 59,
-    "views": 6913,
+    "views": 6914,
     "is_live": false
   },
   {
@@ -4465,7 +4466,7 @@ const VIDEOS = [
     "date": "2026-01-17",
     "is_short": false,
     "duration": 789,
-    "views": 7176,
+    "views": 7177,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4509,7 +4510,7 @@ const VIDEOS = [
     "date": "2026-01-14",
     "is_short": true,
     "duration": 59,
-    "views": 8157,
+    "views": 8158,
     "is_live": false
   },
   {
@@ -4531,7 +4532,7 @@ const VIDEOS = [
     "date": "2026-01-10",
     "is_short": false,
     "duration": 996,
-    "views": 12178,
+    "views": 12182,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4576,7 +4577,7 @@ const VIDEOS = [
     "date": "2026-01-07",
     "is_short": true,
     "duration": 60,
-    "views": 3915,
+    "views": 3916,
     "is_live": false
   },
   {
@@ -4623,7 +4624,7 @@ const VIDEOS = [
     "date": "2026-01-01",
     "is_short": false,
     "duration": 1251,
-    "views": 29977,
+    "views": 30008,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4647,7 +4648,7 @@ const VIDEOS = [
     "date": "2025-12-31",
     "is_short": false,
     "duration": 802,
-    "views": 15947,
+    "views": 15950,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4696,7 +4697,7 @@ const VIDEOS = [
     "date": "2025-12-30",
     "is_short": false,
     "duration": 961,
-    "views": 11080,
+    "views": 11083,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4721,7 +4722,7 @@ const VIDEOS = [
     "date": "2025-12-27",
     "is_short": false,
     "duration": 1220,
-    "views": 15281,
+    "views": 15289,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4746,7 +4747,7 @@ const VIDEOS = [
     "date": "2025-12-20",
     "is_short": false,
     "duration": 1047,
-    "views": 7155,
+    "views": 7157,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4769,7 +4770,7 @@ const VIDEOS = [
     "date": "2025-12-13",
     "is_short": false,
     "duration": 852,
-    "views": 6045,
+    "views": 6048,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4793,7 +4794,7 @@ const VIDEOS = [
     "date": "2025-12-10",
     "is_short": true,
     "duration": 45,
-    "views": 8009,
+    "views": 8034,
     "is_live": false
   },
   {
@@ -4814,7 +4815,7 @@ const VIDEOS = [
     "date": "2025-12-07",
     "is_short": false,
     "duration": 5858,
-    "views": 20375,
+    "views": 20393,
     "cat_v2": true,
     "is_live": true,
     "transcript_ok": true
@@ -4838,7 +4839,7 @@ const VIDEOS = [
     "date": "2025-12-06",
     "is_short": false,
     "duration": 705,
-    "views": 20289,
+    "views": 20310,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4885,7 +4886,7 @@ const VIDEOS = [
     "date": "2025-11-29",
     "is_short": false,
     "duration": 675,
-    "views": 18507,
+    "views": 18510,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4909,7 +4910,7 @@ const VIDEOS = [
     "date": "2025-11-27",
     "is_short": true,
     "duration": 58,
-    "views": 4987,
+    "views": 4988,
     "is_live": false
   },
   {
@@ -4931,7 +4932,7 @@ const VIDEOS = [
     "date": "2025-11-25",
     "is_short": true,
     "duration": 45,
-    "views": 6852,
+    "views": 6853,
     "is_live": false
   },
   {
@@ -4955,7 +4956,7 @@ const VIDEOS = [
     "date": "2025-11-22",
     "is_short": false,
     "duration": 1032,
-    "views": 42831,
+    "views": 42904,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -4978,7 +4979,7 @@ const VIDEOS = [
     "date": "2025-11-20",
     "is_short": true,
     "duration": 51,
-    "views": 17069,
+    "views": 17090,
     "cat_v2": true,
     "is_live": false
   },
@@ -5000,7 +5001,7 @@ const VIDEOS = [
     "date": "2025-11-18",
     "is_short": true,
     "duration": 60,
-    "views": 8779,
+    "views": 8780,
     "is_live": false
   },
   {
@@ -5024,7 +5025,7 @@ const VIDEOS = [
     "date": "2025-11-15",
     "is_short": false,
     "duration": 959,
-    "views": 27069,
+    "views": 27081,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5047,7 +5048,7 @@ const VIDEOS = [
     "date": "2025-11-13",
     "is_short": true,
     "duration": 57,
-    "views": 10572,
+    "views": 10576,
     "is_live": false
   },
   {
@@ -5069,7 +5070,7 @@ const VIDEOS = [
     "date": "2025-11-13",
     "is_short": false,
     "duration": 5904,
-    "views": 18729,
+    "views": 18740,
     "cat_v2": true,
     "is_live": true,
     "transcript_ok": true
@@ -5092,7 +5093,7 @@ const VIDEOS = [
     "date": "2025-11-11",
     "is_short": true,
     "duration": 59,
-    "views": 13338,
+    "views": 13352,
     "cat_v2": true,
     "is_live": false
   },
@@ -5136,7 +5137,7 @@ const VIDEOS = [
     "date": "2025-11-08",
     "is_short": false,
     "duration": 903,
-    "views": 24422,
+    "views": 24446,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5161,7 +5162,7 @@ const VIDEOS = [
     "date": "2025-11-01",
     "is_short": false,
     "duration": 805,
-    "views": 16487,
+    "views": 16495,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5184,7 +5185,7 @@ const VIDEOS = [
     "date": "2025-10-25",
     "is_short": true,
     "duration": 51,
-    "views": 10266,
+    "views": 10312,
     "is_live": false
   },
   {
@@ -5206,7 +5207,7 @@ const VIDEOS = [
     "date": "2025-10-24",
     "is_short": true,
     "duration": 59,
-    "views": 8642,
+    "views": 8643,
     "is_live": false
   },
   {
@@ -5227,7 +5228,7 @@ const VIDEOS = [
     "date": "2025-10-23",
     "is_short": true,
     "duration": 56,
-    "views": 8577,
+    "views": 8617,
     "is_live": false
   },
   {
@@ -5249,7 +5250,7 @@ const VIDEOS = [
     "date": "2025-10-22",
     "is_short": true,
     "duration": 60,
-    "views": 10153,
+    "views": 10157,
     "cat_v2": true,
     "is_live": false
   },
@@ -5271,7 +5272,7 @@ const VIDEOS = [
     "date": "2025-10-21",
     "is_short": true,
     "duration": 49,
-    "views": 10459,
+    "views": 10481,
     "is_live": false
   },
   {
@@ -5317,7 +5318,7 @@ const VIDEOS = [
     "date": "2025-10-16",
     "is_short": true,
     "duration": 48,
-    "views": 9099,
+    "views": 9103,
     "is_live": false
   },
   {
@@ -5339,7 +5340,7 @@ const VIDEOS = [
     "date": "2025-10-12",
     "is_short": false,
     "duration": 533,
-    "views": 9716,
+    "views": 9717,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5362,7 +5363,7 @@ const VIDEOS = [
     "date": "2025-10-11",
     "is_short": true,
     "duration": 58,
-    "views": 44583,
+    "views": 44695,
     "is_live": false
   },
   {
@@ -5384,7 +5385,7 @@ const VIDEOS = [
     "date": "2025-10-04",
     "is_short": false,
     "duration": 579,
-    "views": 16979,
+    "views": 16980,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5409,7 +5410,7 @@ const VIDEOS = [
     "date": "2025-09-27",
     "is_short": false,
     "duration": 710,
-    "views": 17263,
+    "views": 17266,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5453,7 +5454,7 @@ const VIDEOS = [
     "date": "2025-09-23",
     "is_short": true,
     "duration": 33,
-    "views": 13206,
+    "views": 13207,
     "is_live": false
   },
   {
@@ -5475,7 +5476,7 @@ const VIDEOS = [
     "date": "2025-09-20",
     "is_short": false,
     "duration": 489,
-    "views": 22339,
+    "views": 22354,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5501,7 +5502,7 @@ const VIDEOS = [
     "date": "2025-09-19",
     "is_short": true,
     "duration": 58,
-    "views": 16380,
+    "views": 16381,
     "is_live": false
   },
   {
@@ -5522,7 +5523,7 @@ const VIDEOS = [
     "date": "2025-09-19",
     "is_short": false,
     "duration": 3789,
-    "views": 7652,
+    "views": 7653,
     "cat_v2": true,
     "is_live": true,
     "transcript_ok": true
@@ -5546,7 +5547,7 @@ const VIDEOS = [
     "date": "2025-09-17",
     "is_short": true,
     "duration": 33,
-    "views": 13818,
+    "views": 13824,
     "is_live": false
   },
   {
@@ -5589,7 +5590,7 @@ const VIDEOS = [
     "date": "2025-09-13",
     "is_short": true,
     "duration": 60,
-    "views": 15046,
+    "views": 15047,
     "is_live": false
   },
   {
@@ -5611,7 +5612,7 @@ const VIDEOS = [
     "date": "2025-09-12",
     "is_short": true,
     "duration": 104,
-    "views": 19926,
+    "views": 19927,
     "is_live": false
   },
   {
@@ -5657,7 +5658,7 @@ const VIDEOS = [
     "date": "2025-09-10",
     "is_short": true,
     "duration": 99,
-    "views": 18100,
+    "views": 18107,
     "is_live": false
   },
   {
@@ -5678,7 +5679,7 @@ const VIDEOS = [
     "date": "2025-09-08",
     "is_short": true,
     "duration": 59,
-    "views": 28965,
+    "views": 28969,
     "cat_v2": true,
     "is_live": false
   },
@@ -5701,7 +5702,7 @@ const VIDEOS = [
     "date": "2025-09-06",
     "is_short": false,
     "duration": 532,
-    "views": 10766,
+    "views": 10768,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5725,7 +5726,7 @@ const VIDEOS = [
     "date": "2025-09-04",
     "is_short": true,
     "duration": 86,
-    "views": 25564,
+    "views": 25584,
     "is_live": false
   },
   {
@@ -5769,7 +5770,7 @@ const VIDEOS = [
     "date": "2025-09-02",
     "is_short": false,
     "duration": 5888,
-    "views": 7635,
+    "views": 7636,
     "cat_v2": true,
     "is_live": true,
     "transcript_ok": true
@@ -5813,7 +5814,7 @@ const VIDEOS = [
     "date": "2025-08-30",
     "is_short": false,
     "duration": 521,
-    "views": 16414,
+    "views": 16420,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5838,7 +5839,7 @@ const VIDEOS = [
     "date": "2025-08-29",
     "is_short": false,
     "duration": 6471,
-    "views": 8809,
+    "views": 8810,
     "cat_v2": true,
     "is_live": true,
     "transcript_ok": true
@@ -5863,7 +5864,7 @@ const VIDEOS = [
     "date": "2025-08-23",
     "is_short": false,
     "duration": 784,
-    "views": 16732,
+    "views": 16736,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5909,7 +5910,7 @@ const VIDEOS = [
     "date": "2025-08-16",
     "is_short": false,
     "duration": 481,
-    "views": 9113,
+    "views": 9115,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5934,7 +5935,7 @@ const VIDEOS = [
     "date": "2025-08-09",
     "is_short": false,
     "duration": 869,
-    "views": 36400,
+    "views": 36402,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5959,7 +5960,7 @@ const VIDEOS = [
     "date": "2025-08-02",
     "is_short": false,
     "duration": 507,
-    "views": 42531,
+    "views": 42576,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -5982,7 +5983,7 @@ const VIDEOS = [
     "date": "2025-07-26",
     "is_short": false,
     "duration": 950,
-    "views": 13702,
+    "views": 13704,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6007,7 +6008,7 @@ const VIDEOS = [
     "date": "2025-07-19",
     "is_short": false,
     "duration": 914,
-    "views": 22648,
+    "views": 22664,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6031,7 +6032,7 @@ const VIDEOS = [
     "date": "2025-07-12",
     "is_short": false,
     "duration": 504,
-    "views": 56912,
+    "views": 56939,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6056,7 +6057,7 @@ const VIDEOS = [
     "date": "2025-07-05",
     "is_short": false,
     "duration": 685,
-    "views": 19918,
+    "views": 19927,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6080,7 +6081,7 @@ const VIDEOS = [
     "date": "2025-06-28",
     "is_short": false,
     "duration": 647,
-    "views": 28335,
+    "views": 28359,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6106,7 +6107,7 @@ const VIDEOS = [
     "date": "2025-06-21",
     "is_short": false,
     "duration": 553,
-    "views": 12121,
+    "views": 12123,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6157,7 +6158,7 @@ const VIDEOS = [
     "date": "2025-06-07",
     "is_short": false,
     "duration": 929,
-    "views": 21801,
+    "views": 21807,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6180,7 +6181,7 @@ const VIDEOS = [
     "date": "2025-05-31",
     "is_short": false,
     "duration": 795,
-    "views": 16962,
+    "views": 16963,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6204,7 +6205,7 @@ const VIDEOS = [
     "date": "2025-05-24",
     "is_short": false,
     "duration": 687,
-    "views": 17100,
+    "views": 17104,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6228,7 +6229,7 @@ const VIDEOS = [
     "date": "2025-05-17",
     "is_short": false,
     "duration": 1525,
-    "views": 16343,
+    "views": 16349,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6251,7 +6252,7 @@ const VIDEOS = [
     "date": "2025-05-10",
     "is_short": false,
     "duration": 968,
-    "views": 14402,
+    "views": 14405,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6275,7 +6276,7 @@ const VIDEOS = [
     "date": "2025-05-03",
     "is_short": false,
     "duration": 811,
-    "views": 18437,
+    "views": 18445,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6299,7 +6300,7 @@ const VIDEOS = [
     "date": "2025-04-26",
     "is_short": false,
     "duration": 764,
-    "views": 24871,
+    "views": 24873,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6322,7 +6323,7 @@ const VIDEOS = [
     "date": "2025-04-19",
     "is_short": false,
     "duration": 1134,
-    "views": 30154,
+    "views": 30180,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6347,7 +6348,7 @@ const VIDEOS = [
     "date": "2025-04-12",
     "is_short": false,
     "duration": 1034,
-    "views": 24735,
+    "views": 24751,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6372,7 +6373,7 @@ const VIDEOS = [
     "date": "2025-04-05",
     "is_short": false,
     "duration": 1603,
-    "views": 20228,
+    "views": 20231,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6396,7 +6397,7 @@ const VIDEOS = [
     "date": "2025-03-29",
     "is_short": false,
     "duration": 1223,
-    "views": 57237,
+    "views": 57286,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6440,7 +6441,7 @@ const VIDEOS = [
     "date": "2025-03-22",
     "is_short": false,
     "duration": 950,
-    "views": 21688,
+    "views": 21694,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6484,7 +6485,7 @@ const VIDEOS = [
     "date": "2025-03-15",
     "is_short": false,
     "duration": 1107,
-    "views": 27290,
+    "views": 27308,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6529,7 +6530,7 @@ const VIDEOS = [
     "date": "2025-03-08",
     "is_short": false,
     "duration": 821,
-    "views": 36969,
+    "views": 37003,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6575,7 +6576,7 @@ const VIDEOS = [
     "date": "2025-03-01",
     "is_short": false,
     "duration": 691,
-    "views": 22371,
+    "views": 22380,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6621,7 +6622,7 @@ const VIDEOS = [
     "date": "2025-02-22",
     "is_short": false,
     "duration": 638,
-    "views": 17989,
+    "views": 17995,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6669,7 +6670,7 @@ const VIDEOS = [
     "date": "2025-02-15",
     "is_short": false,
     "duration": 1298,
-    "views": 32231,
+    "views": 32247,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6713,7 +6714,7 @@ const VIDEOS = [
     "date": "2025-02-08",
     "is_short": false,
     "duration": 687,
-    "views": 12560,
+    "views": 12565,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6760,7 +6761,7 @@ const VIDEOS = [
     "date": "2025-02-01",
     "is_short": false,
     "duration": 997,
-    "views": 22303,
+    "views": 22305,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6783,7 +6784,7 @@ const VIDEOS = [
     "date": "2025-01-25",
     "is_short": false,
     "duration": 669,
-    "views": 17816,
+    "views": 17824,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6807,7 +6808,7 @@ const VIDEOS = [
     "date": "2025-01-18",
     "is_short": false,
     "duration": 886,
-    "views": 47541,
+    "views": 47555,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6831,7 +6832,7 @@ const VIDEOS = [
     "date": "2025-01-11",
     "is_short": false,
     "duration": 713,
-    "views": 26930,
+    "views": 26931,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6856,7 +6857,7 @@ const VIDEOS = [
     "date": "2025-01-04",
     "is_short": false,
     "duration": 852,
-    "views": 31276,
+    "views": 31290,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6881,7 +6882,7 @@ const VIDEOS = [
     "date": "2024-12-28",
     "is_short": false,
     "duration": 1046,
-    "views": 44845,
+    "views": 44848,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6907,7 +6908,7 @@ const VIDEOS = [
     "date": "2024-12-21",
     "is_short": false,
     "duration": 909,
-    "views": 25430,
+    "views": 25434,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6931,7 +6932,7 @@ const VIDEOS = [
     "date": "2024-12-14",
     "is_short": false,
     "duration": 916,
-    "views": 44176,
+    "views": 44183,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6955,7 +6956,7 @@ const VIDEOS = [
     "date": "2024-11-30",
     "is_short": false,
     "duration": 1772,
-    "views": 39189,
+    "views": 39203,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -6980,7 +6981,7 @@ const VIDEOS = [
     "date": "2024-11-16",
     "is_short": false,
     "duration": 804,
-    "views": 26754,
+    "views": 26758,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7003,7 +7004,7 @@ const VIDEOS = [
     "date": "2024-11-09",
     "is_short": false,
     "duration": 520,
-    "views": 36016,
+    "views": 36038,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7050,7 +7051,7 @@ const VIDEOS = [
     "date": "2024-11-02",
     "is_short": false,
     "duration": 572,
-    "views": 30504,
+    "views": 30508,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7073,7 +7074,7 @@ const VIDEOS = [
     "date": "2024-10-26",
     "is_short": false,
     "duration": 386,
-    "views": 33611,
+    "views": 33622,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7099,7 +7100,7 @@ const VIDEOS = [
     "date": "2024-10-19",
     "is_short": false,
     "duration": 744,
-    "views": 42184,
+    "views": 42209,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7123,7 +7124,7 @@ const VIDEOS = [
     "date": "2024-10-12",
     "is_short": false,
     "duration": 423,
-    "views": 111434,
+    "views": 111461,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7146,7 +7147,7 @@ const VIDEOS = [
     "date": "2024-10-05",
     "is_short": false,
     "duration": 587,
-    "views": 21544,
+    "views": 21552,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7170,7 +7171,7 @@ const VIDEOS = [
     "date": "2024-09-28",
     "is_short": false,
     "duration": 748,
-    "views": 53141,
+    "views": 53144,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7194,7 +7195,7 @@ const VIDEOS = [
     "date": "2024-09-21",
     "is_short": false,
     "duration": 705,
-    "views": 27337,
+    "views": 27341,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7219,7 +7220,7 @@ const VIDEOS = [
     "date": "2024-09-14",
     "is_short": false,
     "duration": 600,
-    "views": 62210,
+    "views": 62227,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7244,7 +7245,7 @@ const VIDEOS = [
     "date": "2024-09-07",
     "is_short": false,
     "duration": 973,
-    "views": 103380,
+    "views": 103386,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7268,7 +7269,7 @@ const VIDEOS = [
     "date": "2024-08-31",
     "is_short": false,
     "duration": 629,
-    "views": 21901,
+    "views": 21908,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7292,7 +7293,7 @@ const VIDEOS = [
     "date": "2024-08-24",
     "is_short": false,
     "duration": 765,
-    "views": 51600,
+    "views": 51605,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7317,7 +7318,7 @@ const VIDEOS = [
     "date": "2024-08-17",
     "is_short": false,
     "duration": 483,
-    "views": 36912,
+    "views": 36923,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7342,7 +7343,7 @@ const VIDEOS = [
     "date": "2024-08-10",
     "is_short": false,
     "duration": 578,
-    "views": 23088,
+    "views": 23093,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7366,7 +7367,7 @@ const VIDEOS = [
     "date": "2024-08-03",
     "is_short": false,
     "duration": 662,
-    "views": 17330,
+    "views": 17332,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7389,7 +7390,7 @@ const VIDEOS = [
     "date": "2024-07-27",
     "is_short": false,
     "duration": 737,
-    "views": 28610,
+    "views": 28613,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7439,7 +7440,7 @@ const VIDEOS = [
     "date": "2024-06-29",
     "is_short": false,
     "duration": 1092,
-    "views": 88467,
+    "views": 88470,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7463,7 +7464,7 @@ const VIDEOS = [
     "date": "2024-06-15",
     "is_short": false,
     "duration": 310,
-    "views": 36840,
+    "views": 36845,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7485,7 +7486,7 @@ const VIDEOS = [
     "date": "2024-06-08",
     "is_short": false,
     "duration": 542,
-    "views": 43123,
+    "views": 43139,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7558,7 +7559,7 @@ const VIDEOS = [
     "date": "2024-05-25",
     "is_short": false,
     "duration": 719,
-    "views": 19965,
+    "views": 19966,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7582,7 +7583,7 @@ const VIDEOS = [
     "date": "2024-05-18",
     "is_short": false,
     "duration": 560,
-    "views": 34655,
+    "views": 34657,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7607,7 +7608,7 @@ const VIDEOS = [
     "date": "2024-05-11",
     "is_short": false,
     "duration": 518,
-    "views": 47874,
+    "views": 47877,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7631,7 +7632,7 @@ const VIDEOS = [
     "date": "2024-05-04",
     "is_short": false,
     "duration": 653,
-    "views": 165002,
+    "views": 165030,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7654,7 +7655,7 @@ const VIDEOS = [
     "date": "2024-04-20",
     "is_short": false,
     "duration": 512,
-    "views": 24005,
+    "views": 24009,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7679,7 +7680,7 @@ const VIDEOS = [
     "date": "2024-04-13",
     "is_short": false,
     "duration": 649,
-    "views": 60424,
+    "views": 60441,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7703,7 +7704,7 @@ const VIDEOS = [
     "date": "2024-04-06",
     "is_short": false,
     "duration": 514,
-    "views": 124113,
+    "views": 124147,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7727,7 +7728,7 @@ const VIDEOS = [
     "date": "2024-03-30",
     "is_short": false,
     "duration": 497,
-    "views": 25727,
+    "views": 25731,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7752,7 +7753,7 @@ const VIDEOS = [
     "date": "2024-03-23",
     "is_short": false,
     "duration": 1331,
-    "views": 67250,
+    "views": 67255,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7775,7 +7776,7 @@ const VIDEOS = [
     "date": "2024-03-16",
     "is_short": false,
     "duration": 1689,
-    "views": 62122,
+    "views": 62126,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7798,7 +7799,7 @@ const VIDEOS = [
     "date": "2024-03-09",
     "is_short": false,
     "duration": 508,
-    "views": 64189,
+    "views": 64212,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7822,7 +7823,7 @@ const VIDEOS = [
     "date": "2024-03-02",
     "is_short": false,
     "duration": 1254,
-    "views": 50371,
+    "views": 50381,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7848,7 +7849,7 @@ const VIDEOS = [
     "date": "2024-02-24",
     "is_short": false,
     "duration": 1129,
-    "views": 26030,
+    "views": 26033,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7871,7 +7872,7 @@ const VIDEOS = [
     "date": "2024-02-17",
     "is_short": false,
     "duration": 1275,
-    "views": 79084,
+    "views": 79114,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7920,7 +7921,7 @@ const VIDEOS = [
     "date": "2024-01-27",
     "is_short": false,
     "duration": 479,
-    "views": 28901,
+    "views": 28906,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7970,7 +7971,7 @@ const VIDEOS = [
     "date": "2024-01-11",
     "is_short": false,
     "duration": 528,
-    "views": 28390,
+    "views": 28391,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -7994,7 +7995,7 @@ const VIDEOS = [
     "date": "2023-12-23",
     "is_short": false,
     "duration": 994,
-    "views": 42997,
+    "views": 43007,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8043,7 +8044,7 @@ const VIDEOS = [
     "date": "2023-11-29",
     "is_short": false,
     "duration": 623,
-    "views": 21662,
+    "views": 21664,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8069,7 +8070,7 @@ const VIDEOS = [
     "date": "2023-11-18",
     "is_short": false,
     "duration": 946,
-    "views": 48621,
+    "views": 48633,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8094,7 +8095,7 @@ const VIDEOS = [
     "date": "2023-10-28",
     "is_short": false,
     "duration": 2911,
-    "views": 61609,
+    "views": 61620,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8119,7 +8120,7 @@ const VIDEOS = [
     "date": "2023-10-07",
     "is_short": false,
     "duration": 873,
-    "views": 65818,
+    "views": 65828,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8165,7 +8166,7 @@ const VIDEOS = [
     "date": "2023-09-03",
     "is_short": false,
     "duration": 1007,
-    "views": 30877,
+    "views": 30883,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8188,7 +8189,7 @@ const VIDEOS = [
     "date": "2023-09-02",
     "is_short": false,
     "duration": 6941,
-    "views": 7029,
+    "views": 7030,
     "cat_v2": true,
     "is_live": true,
     "transcript_ok": true
@@ -8213,7 +8214,7 @@ const VIDEOS = [
     "date": "2023-08-26",
     "is_short": false,
     "duration": 1389,
-    "views": 73539,
+    "views": 73544,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8238,7 +8239,7 @@ const VIDEOS = [
     "date": "2023-08-05",
     "is_short": false,
     "duration": 2633,
-    "views": 58857,
+    "views": 58859,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8262,7 +8263,7 @@ const VIDEOS = [
     "date": "2023-07-08",
     "is_short": false,
     "duration": 1236,
-    "views": 44633,
+    "views": 44636,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8287,7 +8288,7 @@ const VIDEOS = [
     "date": "2023-06-24",
     "is_short": false,
     "duration": 802,
-    "views": 139668,
+    "views": 139705,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8312,7 +8313,7 @@ const VIDEOS = [
     "date": "2023-06-03",
     "is_short": false,
     "duration": 815,
-    "views": 348352,
+    "views": 348371,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8336,7 +8337,7 @@ const VIDEOS = [
     "date": "2023-05-27",
     "is_short": false,
     "duration": 538,
-    "views": 53070,
+    "views": 53084,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8358,7 +8359,7 @@ const VIDEOS = [
     "date": "2023-05-20",
     "is_short": false,
     "duration": 533,
-    "views": 32025,
+    "views": 32028,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8405,7 +8406,7 @@ const VIDEOS = [
     "date": "2023-05-13",
     "is_short": false,
     "duration": 542,
-    "views": 43609,
+    "views": 43613,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8430,7 +8431,7 @@ const VIDEOS = [
     "date": "2023-05-04",
     "is_short": false,
     "duration": 232,
-    "views": 20573,
+    "views": 20578,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8456,7 +8457,7 @@ const VIDEOS = [
     "date": "2023-05-03",
     "is_short": false,
     "duration": 129,
-    "views": 19610,
+    "views": 19613,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8480,7 +8481,7 @@ const VIDEOS = [
     "date": "2023-05-02",
     "is_short": false,
     "duration": 238,
-    "views": 22405,
+    "views": 22409,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8504,7 +8505,7 @@ const VIDEOS = [
     "date": "2023-05-01",
     "is_short": false,
     "duration": 215,
-    "views": 26527,
+    "views": 26532,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8529,7 +8530,7 @@ const VIDEOS = [
     "date": "2023-04-30",
     "is_short": false,
     "duration": 162,
-    "views": 34225,
+    "views": 34228,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8553,7 +8554,7 @@ const VIDEOS = [
     "date": "2023-04-29",
     "is_short": false,
     "duration": 136,
-    "views": 43395,
+    "views": 43399,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8576,7 +8577,7 @@ const VIDEOS = [
     "date": "2023-04-28",
     "is_short": false,
     "duration": 185,
-    "views": 67242,
+    "views": 67253,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8602,7 +8603,7 @@ const VIDEOS = [
     "date": "2023-04-15",
     "is_short": false,
     "duration": 675,
-    "views": 78561,
+    "views": 78562,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8627,7 +8628,7 @@ const VIDEOS = [
     "date": "2023-04-01",
     "is_short": false,
     "duration": 297,
-    "views": 14596,
+    "views": 14600,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8651,7 +8652,7 @@ const VIDEOS = [
     "date": "2023-03-18",
     "is_short": false,
     "duration": 834,
-    "views": 11701,
+    "views": 11702,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8675,7 +8676,7 @@ const VIDEOS = [
     "date": "2023-03-11",
     "is_short": false,
     "duration": 538,
-    "views": 58278,
+    "views": 58285,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8723,7 +8724,7 @@ const VIDEOS = [
     "date": "2023-02-25",
     "is_short": false,
     "duration": 645,
-    "views": 73492,
+    "views": 73502,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8747,7 +8748,7 @@ const VIDEOS = [
     "date": "2023-02-18",
     "is_short": false,
     "duration": 531,
-    "views": 102982,
+    "views": 103004,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8772,7 +8773,7 @@ const VIDEOS = [
     "date": "2023-02-11",
     "is_short": false,
     "duration": 727,
-    "views": 75426,
+    "views": 75429,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8798,7 +8799,7 @@ const VIDEOS = [
     "date": "2023-02-04",
     "is_short": false,
     "duration": 694,
-    "views": 111892,
+    "views": 111904,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8822,7 +8823,7 @@ const VIDEOS = [
     "date": "2023-01-28",
     "is_short": false,
     "duration": 501,
-    "views": 64152,
+    "views": 64171,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8870,7 +8871,7 @@ const VIDEOS = [
     "date": "2023-01-21",
     "is_short": false,
     "duration": 1108,
-    "views": 149405,
+    "views": 149426,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8918,7 +8919,7 @@ const VIDEOS = [
     "date": "2023-01-07",
     "is_short": false,
     "duration": 397,
-    "views": 119013,
+    "views": 119031,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8941,7 +8942,7 @@ const VIDEOS = [
     "date": "2022-12-28",
     "is_short": false,
     "duration": 678,
-    "views": 65345,
+    "views": 65351,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8966,7 +8967,7 @@ const VIDEOS = [
     "date": "2022-12-18",
     "is_short": false,
     "duration": 590,
-    "views": 13864,
+    "views": 13867,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -8990,7 +8991,7 @@ const VIDEOS = [
     "date": "2022-12-17",
     "is_short": false,
     "duration": 437,
-    "views": 42905,
+    "views": 42907,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9016,7 +9017,7 @@ const VIDEOS = [
     "date": "2022-12-11",
     "is_short": false,
     "duration": 225,
-    "views": 15541,
+    "views": 15547,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9039,7 +9040,7 @@ const VIDEOS = [
     "date": "2022-12-10",
     "is_short": false,
     "duration": 1512,
-    "views": 132104,
+    "views": 132111,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9063,7 +9064,7 @@ const VIDEOS = [
     "date": "2022-12-04",
     "is_short": false,
     "duration": 570,
-    "views": 14150,
+    "views": 14156,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9086,7 +9087,7 @@ const VIDEOS = [
     "date": "2022-11-26",
     "is_short": false,
     "duration": 354,
-    "views": 109544,
+    "views": 109556,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9203,7 +9204,7 @@ const VIDEOS = [
     "date": "2022-10-29",
     "is_short": false,
     "duration": 614,
-    "views": 132911,
+    "views": 132920,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9274,7 +9275,7 @@ const VIDEOS = [
     "date": "2022-10-16",
     "is_short": false,
     "duration": 705,
-    "views": 56776,
+    "views": 56779,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9326,7 +9327,7 @@ const VIDEOS = [
     "date": "2022-10-01",
     "is_short": false,
     "duration": 844,
-    "views": 38340,
+    "views": 38341,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9351,7 +9352,7 @@ const VIDEOS = [
     "date": "2022-09-24",
     "is_short": false,
     "duration": 714,
-    "views": 16022,
+    "views": 16023,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9378,7 +9379,7 @@ const VIDEOS = [
     "date": "2022-09-17",
     "is_short": false,
     "duration": 2780,
-    "views": 722851,
+    "views": 722971,
     "cat_v2": true,
     "is_live": false,
     "transcript_ok": true
@@ -9403,7 +9404,7 @@ const VIDEOS = [
     "date": "2022-09-11",
     "is_short": false,
     "duration": 565,
-    "views": 112838,
+    "views": 112844,
     "cat_v2": true,
     "is_live": true,
     "transcript_ok": true
